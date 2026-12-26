@@ -2,6 +2,9 @@
 
 A fast, zero-dependency **Pokédex web app** built with vanilla HTML, CSS, and ES modules powered by [PokéAPI](https://pokeapi.co/). Explore all **1,025 Pokémon** across Generations I–IX in a dark, near-black neutral interface with multi-select filtering, complete single-card profiles, interactive evolution chains, type matchups, and dedicated full-page dossiers packed with lore and trivia.
 
+Access to check:
+https://danieldleao.github.io/Pokedex/
+
 ![No Build Step](https://img.shields.io/badge/build-none%20(vanilla%20HTML%2FCSS%2FJS)-ffd60a?style=flat-square&labelColor=151515)
 ![Data Source](https://img.shields.io/badge/data-Pok%C3%A9API%20v2-3b82f6?style=flat-square&labelColor=151515)
 ![Pokémon Count](https://img.shields.io/badge/Pok%C3%A9dex-0001%E2%80%931025-22c55e?style=flat-square&labelColor=151515)
