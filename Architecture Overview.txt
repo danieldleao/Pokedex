@@ -1,0 +1,13 @@
+super-pokedex-web/
+├── index.html          # Semantic page structure, sidebar filters, empty state, modal shell
+├── css/
+│   ├── tokens.css      # Design tokens: slate surfaces, yellow/blue/red glows, type colors
+│   ├── layout.css      # Header, sidebar, responsive grid, modal layout & breakpoints
+│   └── components.css  # Poké Ball logo, cards, interactive type pills, chips, buttons, states
+└── js/
+    ├── api.js          # PokéAPI communication & in-flight deduplication
+    ├── data.js         # Background indexing, Map-based caching, normalization & URL slug helper
+    ├── filters.js      # Active filter state, single-pass matching & sorting logic
+    ├── render.js       # Lean card rendering, infinite scrolling (IntersectionObserver)
+    ├── modal.js        # Borderless master-card popup, focus trap, Esc/backdrop close, lazy species fetch
+    └── main.js         # App initialization, event delegation & coordination

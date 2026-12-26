@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuperPokedex // Field Deck</title>
+
+  <!-- Fonts: Montserrat for UI/readability + Fontdiner Swanky for the brand lockup -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fontdiner+Swanky&family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header / Command Bar -->
+    <header class="site-header">
+      <div class="brand-group">
+        <a href="./" class="brand-lockup" aria-label="SuperPokedex Home">
+          <svg class="pokeball-icon" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="4" />
+            <path d="M4 32h20m16 0h20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            <circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="4" />
+            <circle cx="32" cy="32" r="3" fill="currentColor" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-title">SUPERPOKEDEX</span>
+            <span class="brand-subtitle">// FIELD DECK v1.0</span>
+          </span>
+        </a>
+
+        <div id="sync-status" class="status-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="sync-status-text">Initializing index...</span>
+        </div>
+      </div>
+
+      <div class="header-search-group">
+        <label for="search-input" class="sr-only">Search Pokémon by name or National ID</label>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search by Name or ID (e.g. Pikachu or #025)... [Ctrl + K]"
+            autocomplete="off"
+          />
+          <button id="random-btn" type="button" class="btn btn-icon" title="Show a random Pokémon">
+            Random
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Sidebar Filters -->
+      <aside id="filter-sidebar" class="filter-sidebar" aria-label="Pokémon Filters">
+        <div class="sidebar-header">
+          <h2 class="sidebar-title">Field Scanner Filters</h2>
+          <button id="reset-filters-btn" type="button" class="btn-link">Reset [Esc]</button>
+        </div>
+
+        <!-- Types -->
+        <section class="filter-section" aria-labelledby="filter-types-heading">
+          <h3 id="filter-types-heading" class="filter-heading">Types</h3>
+          <div id="type-filters" class="type-filter-grid" role="group" aria-label="Filter by Pokémon type"></div>
+        </section>
+
+        <!-- Generations -->
+        <section class="filter-section" aria-labelledby="filter-gen-heading">
+          <h3 id="filter-gen-heading" class="filter-heading">Generation</h3>
+          <div id="generation-filters" class="chip-grid" role="group" aria-label="Filter by generation"></div>
+        </section>
+
+        <!-- Rarity -->
+        <section class="filter-section" aria-labelledby="filter-rarity-heading">
+          <h3 id="filter-rarity-heading" class="filter-heading">Rarity</h3>
+          <div id="rarity-filters" class="chip-grid" role="group" aria-label="Filter by Pokémon rarity"></div>
+        </section>
+
+        <!-- Stats -->
+        <section class="filter-section" aria-labelledby="filter-stats-heading">
+          <h3 id="filter-stats-heading" class="filter-heading">Stats</h3>
+
+          <div class="stat-range-block">
+            <span class="stat-sublabel">Base Stat Total</span>
+            <div class="stat-range-pair">
+              <label class="range-input-wrap">
+                <span class="sr-only">Minimum Base Stat Total</span>
+                <input id="stat-bst-min" class="number-input" type="number" min="0" max="1200" step="10" placeholder="Minimum" inputmode="numeric" />
+              </label>
+              <span class="range-sep" aria-hidden="true">–</span>
+              <label class="range-input-wrap">
+                <span class="sr-only">Maximum Base Stat Total</span>
+                <input id="stat-bst-max" class="number-input" type="number" min="0" max="1200" step="10" placeholder="Maximum" inputmode="numeric" />
+              </label>
+            </div>
+          </div>
+
+          <details class="filter-details" open>
+            <summary class="filter-summary">Base Stats (Minimum)</summary>
+            <div id="base-stat-sliders" class="stat-slider-list"></div>
+          </details>
+
+          <details class="filter-details">
+            <summary class="filter-summary">Height &amp; Weight</summary>
+            <div class="physical-filters">
+              <div class="stat-range-block">
+                <span class="stat-sublabel">Height (meters)</span>
+                <div class="stat-range-pair">
+                  <label class="range-input-wrap">
+                    <span class="sr-only">Minimum height in meters</span>
+                    <input id="height-min" class="number-input" type="number" min="0" max="25" step="0.1" placeholder="Minimum" inputmode="decimal" />
+                  </label>
+                  <span class="range-sep" aria-hidden="true">–</span>
+                  <label class="range-input-wrap">
+                    <span class="sr-only">Maximum height in meters</span>
+                    <input id="height-max" class="number-input" type="number" min="0" max="25" step="0.1" placeholder="Maximum" inputmode="decimal" />
+                  </label>
+                </div>
+              </div>
+              <div class="stat-range-block">
+                <span class="stat-sublabel">Weight (kilograms)</span>
+                <div class="stat-range-pair">
+                  <label class="range-input-wrap">
+                    <span class="sr-only">Minimum weight in kilograms</span>
+                    <input id="weight-min" class="number-input" type="number" min="0" max="1000" step="1" placeholder="Minimum" inputmode="decimal" />
+                  </label>
+                  <span class="range-sep" aria-hidden="true">–</span>
+                  <label class="range-input-wrap">
+                    <span class="sr-only">Maximum weight in kilograms</span>
+                    <input id="weight-max" class="number-input" type="number" min="0" max="1000" step="1" placeholder="Maximum" inputmode="decimal" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+      </aside>
+
+      <!-- Results Area -->
+      <main id="results-main" class="results-main" tabindex="-1">
+        <!-- Results Toolbar -->
+        <div id="results-toolbar" class="results-toolbar" hidden>
+          <div class="results-meta">
+            <span id="results-count" class="results-count">0 Pokémon found</span>
+            <div id="active-filter-chips" class="active-chips" aria-label="Active filters"></div>
+          </div>
+
+          <div class="sort-control">
+            <label for="sort-select" class="sr-only">Sort results</label>
+            <select id="sort-select" class="select-input">
+              <option value="id-asc">National ID (Low → High)</option>
+              <option value="id-desc">National ID (High → Low)</option>
+              <option value="name-asc">Name (A → Z)</option>
+              <option value="bst-desc">Total Power (High → Low)</option>
+              <option value="bst-asc">Total Power (Low → High)</option>
+              <option value="hp-desc">Hit Points (High → Low)</option>
+              <option value="attack-desc">Attack (High → Low)</option>
+              <option value="defense-desc">Defense (High → Low)</option>
+              <option value="special-attack-desc">Special Attack (High → Low)</option>
+              <option value="special-defense-desc">Special Defense (High → Low)</option>
+              <option value="speed-desc">Speed (High → Low)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Loading / No-Match State (auto-hidden once cards render) -->
+        <section id="empty-state" class="empty-state" aria-live="polite">
+          <div class="empty-state-card">
+            <svg class="empty-pokeball" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="3" />
+              <path d="M4 32h20m16 0h20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <circle cx="32" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="3" />
+            </svg>
+            <h1 id="empty-title" class="empty-title">Loading Pokédex...</h1>
+            <p id="empty-copy" class="empty-copy">
+              Fetching Pokémon data and rarity info from PokéAPI. Cards will appear
+              momentarily as the first batch loads.
+            </p>
+            <div id="progress-track" class="progress-track" aria-hidden="true">
+              <div id="progress-bar" class="progress-bar"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Error Banner -->
+        <div id="error-banner" class="error-banner" role="alert" hidden>
+          <span id="error-text"></span>
+          <button id="retry-btn" type="button" class="btn btn-secondary">Retry</button>
+        </div>
+
+        <!-- Card Grid -->
+        <section id="pokemon-grid" class="pokemon-grid" aria-label="Pokémon results"></section>
+
+        <!-- Infinite Scroll Sentinel -->
+        <div id="scroll-sentinel" class="scroll-sentinel" aria-hidden="true"></div>
+        <div id="batch-loader" class="batch-loader" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading more Pokémon...</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Borderless Master Card Modal -->
+  <div
+    id="pokemon-modal-backdrop"
+    class="modal-backdrop"
+    role="presentation"
+    hidden
+  >
+    <div
+      id="pokemon-modal"
+      class="modal-surface"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-pokemon-name"
+      aria-describedby="modal-pokemon-category"
+      tabindex="-1"
+    >
+      <button
+        id="modal-close-btn"
+        type="button"
+        class="modal-close-btn"
+        aria-label="Close Pokémon details"
+      >
+        &times;
+      </button>
+
+      <div id="modal-content" class="modal-content">
+        <!-- Populated dynamically by js/modal.js -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
